@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2","pg":"^8.13.0"},"description":"MUBARIZ BOXING CLUB live server — all phones see the same data.","engines":{"node":">=22"},"main":"server.js","name":"mubariz-boxing-club-server","scripts":{"start":"node server.js"},"version":"4.6.0"}

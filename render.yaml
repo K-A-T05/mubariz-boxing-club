@@ -1,0 +1,33 @@
+# Render Blueprint — MUBARIZ BOXING CLUB live server
+#
+# DATA WARNING (Render FREE tier):
+# The free web service disk is TEMPORARY. When Render restarts/redeploys,
+# files on disk are erased and club data would reset.
+# Keep data permanently with ONE of these:
+#   A) RECOMMENDED FREE: create a free Postgres at neon.tech, copy its
+#      connection string, and set it as DATABASE_URL in Render
+#      (Environment tab). Data then lives in Postgres, not on disk.
+#   B) Paid: add a Render persistent disk (~$0.25/GB/month) mounted at
+#      /var/data and uncomment the disk block below.
+# Until then: export a backup from app Settings regularly.
+services:
+  - type: web
+    name: mubariz-boxing-club
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data
+      - key: DATABASE_URL
+        sync: false
+      # - key: OWNER_CODE
+      #   value: change-this-before-first-deploy
+    # disk:
+    #   name: mubariz-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
